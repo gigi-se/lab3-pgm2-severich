@@ -1,8 +1,57 @@
 .controls-panel {
   position: absolute; bottom: 20px; left: 20px;
   background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  
+  .start-section {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    
+    p {
+      margin: 0 0 0.8rem 0;
+      font-size: 0.9rem;
+      color: #666;
+      font-weight: 500;
+    }
+    
+    .start-btn, .show-all-btn {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      margin-bottom: 0.5rem;
+      
+      &:hover {
+        background: #1d4ed8;
+      }
+      
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+    
+    .show-all-btn {
+      background: #16a34a;
+      
+      &:hover {
+        background: #15803d;
+      }
+    }
+  }
+  
   .color-group
-  { display: flex; gap: 10px; }
+  { display: flex; gap: 10px; margin-bottom: 1rem; }
 
-  button { width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer; }
+  button { width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer; transition: transform 0.2s ease;
+    &:hover { transform: scale(1.1); }
+  }
+  
+  input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+  }
 }

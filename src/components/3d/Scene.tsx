@@ -6,15 +6,40 @@ import {OrbitControls, Environment, ContactShadows} from "@react-three/drei";
 import {Product} from "./Product.tsx";
 import './Scene.scss';
 
-export const Scene = ({color, metalness}: any) =>(
-    <div className="scene-wrapper">
-       <Canvas shadows camera={{ position:[0,0,4], fov:45}}>
-           <ambientLight intensity={0.5}/>
-           <Environment preset="city"/>
-           <Product color={color} metalness={metalness}/>
-           <ContactShadows position={[0, -1.2,0]} opacity={0.5} scale={10} blur={2}/>
-           <OrbitControls makeDefault/>
+export const Scene = ({color, metalness, geometry, showAll, geometries}: any) => {
+    const positionsCircle = [
+        [0, 0, 0],
+        [2.5, 0, 0],
+        [-2.5, 0, 0],
+        [1.25, 2.1, 0],
+        [-1.25, 2.1, 0],
+        [1.25, -2.1, 0],
+        [-1.25, -2.1, 0]
+    ];
 
-       </Canvas>
-    </div>
-);
+    return (
+        <div className="scene-wrapper">
+           <Canvas shadows camera={{ position:[0,0,showAll ? 10 : 4], fov:45}}>
+               <ambientLight intensity={0.5}/>
+               <Environment preset="city"/>
+               
+               
+                {showAll ? (
+                    <>
+                        {geometries.map((geo, idx) => (
+                            <group key={idx} position={positionsCircle[idx] as [number, number, number]}>
+                                <Product color={color} metalness={metalness} geometry={geo}/>
+                            </group>
+                        ))}
+                    </>
+                ) : (
+                    <Product color={color} metalness={metalness} geometry={geometry}/>
+                )}
+
+               
+               <ContactShadows position={[0, -1.2,0]} opacity={0.5} scale={10} blur={2}/>
+               <OrbitControls makeDefault/>
+           </Canvas>
+        </div>
+    );
+};
