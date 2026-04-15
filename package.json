@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "name": "mi-app",
+=======
+  "name": "lab3",
+>>>>>>> f7517acf85e39848794ab1d5907a36a5275a3917
   "private": true,
   "version": "0.0.0",
   "type": "module",

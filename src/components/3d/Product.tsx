@@ -1,6 +1,7 @@
 import {useLoader} from "@react-three/fiber";
 import {TextureLoader} from "three";
 
+<<<<<<< HEAD
 
 export const Product = ({color, metalness, geometry = 'box'}: any) => {
     const texture = useLoader(TextureLoader, '/ladygii.jpg');
@@ -38,3 +39,10 @@ export const Product = ({color, metalness, geometry = 'box'}: any) => {
         </mesh>
     );
 };
+=======
+export const Product = ({color, metalness}: {product: any}) => {
+    const texture = useLoader(TextureLoader, product.texture);
+
+    return (
+        
+>>>>>>> f7517acf85e39848794ab1d5907a36a5275a3917
